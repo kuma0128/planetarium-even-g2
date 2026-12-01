@@ -49,7 +49,9 @@ Browser location access normally requires HTTPS. G2 sensor access goes through t
 
 ## Load on G2
 
-Requires G2, the **Even app 2.2.10 or later**, and Even Hub developer access. The SDK version is pinned in `package.json`.
+In the Even app (2.2.10 or later), open **Even Hub**, search for **G2 Planetarium**, and install it on your G2. Open an installed app’s listing to update it.
+
+To test a development build, use an Even Hub developer account. The SDK version is pinned in `package.json`.
 
 ```bash
 npm run pack
@@ -70,7 +72,7 @@ Individual image transfers, the sky-page rebuild, and sensor start/stop operatio
 
 If a previous image transfer, sensor command, page creation, or page rebuild is still waiting for the host, reconnect reports this after four seconds and restores the button. Native calls cannot be cancelled, so a retry waits for the original calls and sensor cleanup to settle before creating another page. Late results cannot restore the timed-out session or overwrite its recovery message. Retry after the connection recovers, or reopen the app if the host remains unresponsive.
 
-A regular browser runs the preview. This repository does not include custom firmware, and the app has not been published to the public Even Hub store.
+A regular browser runs the preview.
 
 Image updates pause while the OS exit dialog or contextual menu covers the app. `FOREGROUND_ENTER_EVENT` (4) opens this overlay; `FOREGROUND_EXIT_EVENT` (5) dismisses it. Selecting **No** resumes the complete current view and allows the next double-tap to open the exit dialog again, without reconnecting. Head tracking requires calibration again. Transfers already waiting for the host cannot be cancelled, but their late results do not close the resumed session. Confirmed system exit and disconnect still stop the session. See the [official overlay lifecycle documentation](https://hub.evenrealities.com/docs/build/contextual-menu).
 
