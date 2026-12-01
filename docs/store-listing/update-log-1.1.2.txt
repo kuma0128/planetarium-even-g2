@@ -1,0 +1,1 @@
+The sky map now shows Night sky as soon as astronomical twilight ends, matching Tonight. The Dawn or dusk label also switches at the civil twilight boundary. The Sun and stars keep their apparent positions. In Tokyo on December 1, 2026 at 18:00 JST, Tonight and the sky map both show that the sky is dark.

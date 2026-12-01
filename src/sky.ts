@@ -6,6 +6,7 @@ import {
   Illumination,
   MakeTime,
   Observer,
+  Refraction,
   RotateVector,
   Rotation_EQJ_HOR,
   SearchAltitude,
@@ -169,6 +170,13 @@ export function calculateSky(date: Date, location: Location): Sky {
   };
 }
 
+const astronomicalTwilightAltitude = -18;
+// The map uses apparent altitudes. Express the geometric twilight limits in
+// the same coordinates while retaining the visible horizon for daylight.
+const apparentCivilTwilight = -6 + Refraction("normal", -6);
+const apparentAstronomicalTwilight =
+  astronomicalTwilightAltitude + Refraction("normal", astronomicalTwilightAltitude);
+
 /** Next dark part of the current observing night; already-dark nights stay at now. */
 export function tonight(
   now: Date,
@@ -181,9 +189,9 @@ export function tonight(
   );
   const eq = Equator(Body.Sun, now, observer, true, true);
   const altitude = Horizon(now, observer, eq.ra, eq.dec).altitude;
-  if (altitude <= -18)
+  if (altitude <= astronomicalTwilightAltitude)
     return { time: new Date(now), note: "The sky is already dark after astronomical twilight." };
-  const dark = SearchAltitude(Body.Sun, observer, -1, now, 1, -18);
+  const dark = SearchAltitude(Body.Sun, observer, -1, now, 1, astronomicalTwilightAltitude);
   if (dark)
     return {
       time: new Date(dark.date.getTime() + 30 * 60000),
@@ -201,10 +209,10 @@ export function tonight(
   };
 }
 
-export function skyBrightness(sunAltitude: number): string {
-  if (sunAltitude >= 0) return "Daylight: simulated stars";
-  if (sunAltitude > -6) return "Dawn or dusk";
-  if (sunAltitude > -18) return "Twilight";
+export function skyBrightness(apparentSunAltitude: number): string {
+  if (apparentSunAltitude >= 0) return "Daylight: simulated stars";
+  if (apparentSunAltitude > apparentCivilTwilight) return "Dawn or dusk";
+  if (apparentSunAltitude > apparentAstronomicalTwilight) return "Twilight";
   return "Night sky";
 }
 

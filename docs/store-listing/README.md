@@ -5,7 +5,7 @@
 - Category: Education
 - Tags: Astronomy, Stargazing, Constellations, Planets, Sky map
 - About: [about.txt](about.txt)
-- Current fix: [update-log-1.1.1.txt](update-log-1.1.1.txt)
+- Current fix: [update-log-1.1.2.txt](update-log-1.1.2.txt)
 - Previous detailed update log: [update-log-1.1.0.txt](update-log-1.1.0.txt)
 - Icon: [icon.png](icon.png), 24 × 24 pixels, black and white
 - Cover: winter-stars screenshot with the portal's Exterior / Nature background
@@ -26,7 +26,7 @@ as new relative to the submitted 1.0.1 build without further package evidence.
 The build-upload flow provides a 500-character Change log field. The About text
 also includes a condensed update log within its 2,000-character limit; the
 standalone logs retain the longer explanations. Keep these consistent when updating
-them. Version 1.1.1 uses both the build change log and the About update log.
+them. The current build uses both fields.
 
 All four PNGs are original, unmodified 576 × 288 RGBA exports from the official
 Even Hub simulator 0.9.5 (latest npm release checked on 2026-09-10). Preserve their
