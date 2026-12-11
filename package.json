@@ -23,7 +23,7 @@
     "@playwright/test": "1.63.0",
     "@types/node": "25.9.5",
     "typescript": "5.9.3",
-    "vite": "8.2.2"
+    "vite": "8.2.4"
   },
   "description": "A sky map for Even Realities G2 in English, Japanese, Korean, and Simplified Chinese, with time, location, and compass alignment.",
   "repository": {
